@@ -43,7 +43,7 @@ public class ClientHandler implements Runnable{
     public void broadcastMessage (String messageToSend) {
         for (ClientHandler clientHandlers : clientHandlers) {
             try {
-                if (!clientHandlers.clientUsername.equals(clientUsername)) {
+                if (clientHandlers != this) {
                     clientHandlers.bufferedWriter.write(messageToSend);
                     clientHandlers.bufferedWriter.newLine();
                     clientHandlers.bufferedWriter.flush();
